@@ -3,7 +3,6 @@
 import argparse
 import json
 import sys
-
 import jwt
 
 from key_decode.tapis import DEFAULT_ADMIN_URL, TenantLookupError, decode_token, decode_unverified
