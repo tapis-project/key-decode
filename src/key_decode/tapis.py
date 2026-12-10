@@ -77,5 +77,6 @@ def decode_token(
             if not tenant_id:
                 raise jwt.InvalidTokenError(f"Token has no {TENANT_CLAIM!r} claim; pass tenant_id or public_key")
         public_key = get_tenant_public_key(tenant_id, admin_url=admin_url)
-    algorithms = algorithms or ["RS256"]
+    if algorithms is None:
+        algorithms = ["RS256"]
     return jwt.decode(token, public_key, algorithms=algorithms, **decode_kwargs)
