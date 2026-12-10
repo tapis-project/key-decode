@@ -60,6 +60,7 @@ def decode_token(
     public_key: str | None = None,
     tenant_id: str | None = None,
     admin_url: str = DEFAULT_ADMIN_URL,
+    algorithms: list[str] | None = None,
     **decode_kwargs: Any,
 ) -> dict[str, Any]:
     """Verify a Tapis token's signature and expiry, and return its claims.
@@ -76,4 +77,5 @@ def decode_token(
             if not tenant_id:
                 raise jwt.InvalidTokenError(f"Token has no {TENANT_CLAIM!r} claim; pass tenant_id or public_key")
         public_key = get_tenant_public_key(tenant_id, admin_url=admin_url)
-    return jwt.decode(token, public_key, algorithms=["RS256"], **decode_kwargs)
+    algorithms = algorithms or ["RS256"]
+    return jwt.decode(token, public_key, algorithms=algorithms, **decode_kwargs)
