@@ -1,0 +1,17 @@
+[project]
+name = "key-decode"
+version = "0.1.0"
+description = "Decode and verify Tapis access tokens (JWTs) with the tenant's public key"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyjwt[crypto]>=2.15.1",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+key-decode = "key_decode.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
