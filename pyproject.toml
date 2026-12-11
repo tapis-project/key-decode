@@ -1,7 +1,7 @@
 [project]
 name = "key-decode"
 version = "0.1.0"
-license = "BSD 3"
+license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 description = "Decode and verify Tapis access tokens (JWTs) with the tenant's public key"
 readme = "README.md"
