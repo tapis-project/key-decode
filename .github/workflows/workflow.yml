@@ -1,0 +1,42 @@
+name: Workflow CI
+
+on: 
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Build package
+        run: uv build
+
+      - name: Import and decode a dummy token
+        run: |
+          uv run python -c "
+          import jwt, key_decode
+          token = jwt.encode({'tapis/tenant_id': 'tacc'}, 'x' * 32, algorithm='HS256')
+          assert key_decode.decode_unverified(token)['tapis/tenant_id'] == 'tacc'
+          "
+
+      - name: Check CLI
+        run: uv run key-decode --help
